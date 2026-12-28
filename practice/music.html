@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听歌能帮人记住单词吗？ · 心理学练习 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#19353c;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(16px,4vw,40px)}
+header{border-top:4px solid #116254;padding-top:18px}small{font-weight:650;color:#106657;letter-spacing:.07em}
+h1{font-size:clamp(23px,5vw,34px);margin:10px 0 6px;line-height:1.4}p{margin:8px 0 16px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}button{font:inherit;font-size:15px;min-height:42px;cursor:pointer;border:1px solid #adbfba;background:transparent;padding:6px 12px;color:inherit;border-radius:8px}
+button[aria-pressed=true]{background:#165e54;color:white;border-color:#165e54}
+section{background:white;padding:clamp(14px,4vw,24px);border-radius:15px;box-shadow:0 4px 22px #18362109}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.units{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:6px 0}
+.units span{border-radius:4px;height:28px;background:linear-gradient(to right,var(--fg) var(--used),#e8ebe9 var(--used))}
+.group{margin:0 0 22px}.val{font-weight:700;font-variant-numeric:tabular-nums}output{display:block;border-top:1px solid #c4d1ce;padding-top:13px;font-weight:600}
+.meta{font-size:14px;color:#4d6361}
+label{display:block;margin-top:10px}input{display:block;width:100%;accent-color:#146757;min-height:30px;margin:0}
+details{margin-top:18px;border-top:1px solid #c4d1ce;padding:15px 0}summary{cursor:pointer;font-weight:650}
+footer{font-size:14px;color:#4d6361;margin-top:14px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d58022;outline-offset:3px}
+</style>
+<main>
+<header><small>研究方法　/　01　·　模拟数据</small>
+<h1>听歌能帮人记住单词吗？</h1>
+<p>80 人分成两组，每人背 10 个词。先比较总平均，再分别看背同一种词表的人。你觉得差距还会存在吗？</p></header>
+<nav aria-label="选取词表"><button aria-pressed="true">全部</button><button aria-pressed="false">只看简单词</button><button aria-pressed="false">只看难词</button></nav>
+<section aria-live="polite" aria-label="每人平均答对的单词数">
+<div class="group" style="--fg:#087565"><div class="row"><strong>听歌组</strong><span class="val"></span></div><div class="units" aria-hidden="true"></div><div class="meta"></div></div>
+<div class="group" style="--fg:#a75126"><div class="row"><strong>安静组</strong><span class="val"></span></div><div class="units" aria-hidden="true"></div><div class="meta"></div></div>
+<output></output>
+</section>
+<h2 style="font-size:19px;margin:22px 0 0">换你来分配词表</h2>
+<p class="meta">每组均为 40 人。模拟中，背简单词的人平均答对 9 个，背难词的人平均答对 5 个。试着让安静组的平均分更高。</p>
+<label>听歌组 · 背简单词的人数　<b id="a"></b><input type="range" value="30" min="1" max="39" step="1"></label>
+<label>安静组 · 背简单词的人数　<b id="b"></b><input type="range" value="10" min="1" max="39" step="1"></label>
+<button id="reset">恢复课堂数据</button>
+<details><summary>为什么会这样？</summary>
+<p>两组只要拿到同一难度的词表，模拟的平均分就一样。总体平均数还取决于每种词表各有多少人。起初听歌组有 30 人背简单词，安静组只有 10 人。互换人数，差异也会反向。</p>
+<p>这是混杂因素的示范。要研究真实的音乐效应，可以随机安排音乐条件，让两组使用相同的词表、时长和测验。</p></details>
+<footer>本页可离线使用。调整只改变本次演示，重新打开会恢复课堂数据。</footer>
+<noscript>启用 JavaScript 后可调整人数。也可阅读第 1 课里的完整文字表格。</noscript>
+</main>
+<script>
+const selectors=[...document.querySelectorAll("nav button")],sliders=[...document.querySelectorAll("input")];
+let mode=0;
+function refresh(){
+ selectors.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===mode)));
+ const values=[...document.querySelectorAll(".group")].map((row,i)=>{
+  const easy=sliders[i].valueAsNumber,hard=40-easy;
+  document.querySelector(i?"#b":"#a").textContent=easy+" 人";
+  const avg=mode===1?9:mode===2?5:(9*easy+5*hard)/40;
+  row.querySelector(".val").textContent=avg.toFixed(1)+" / 10";
+  row.querySelector(".meta").textContent=mode===1?easy+" 人背简单词":mode===2?hard+" 人背难词":easy+" 人背简单词，"+hard+" 人背难词";
+  row.querySelector(".units").replaceChildren(...Array.from({length:10},(_,k)=>{
+   const unit=document.createElement("span");
+   unit.style.setProperty("--used",Math.max(0,Math.min(1,avg-k))*100+"%");return unit;
+  }));
+  return avg;
+ });
+ const d=values[0]-values[1];
+ document.querySelector("output").textContent=d===0?"两组平均答对数相同":(d>0?"听歌组":"安静组")+"平均多答对 "+Math.abs(d).toFixed(1)+" 个词";
+}
+selectors.forEach((button,i)=>button.onclick=()=>{mode=i;refresh()});
+sliders.forEach(s=>s.oninput=refresh);
+document.querySelector("#reset").onclick=()=>{sliders[0].value=30;sliders[1].value=10;mode=0;refresh()};
+refresh();
+</script>
+</html>

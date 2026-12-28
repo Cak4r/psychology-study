@@ -1,0 +1,11 @@
+private/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.local.md
+*.tmp
+*.bak
+.env
+.env.*
+.vscode/
+.idea/
