@@ -4,7 +4,7 @@
 
 ## 学习开始时
 
-首次使用见 [克隆命令](README.md)。私有仓库要求 GitHub 登录；若用 GitHub Desktop，可从自己的仓库列表选择 psychology-study 并克隆。只想先读几页，登录后在 GitHub 上点开 Markdown 也可以。
+首次使用见 [克隆命令](README.md)。仓库公开时可直接浏览或克隆。若用 GitHub Desktop，可从自己的仓库列表选择 psychology-study 并克隆。推送进度需要有写入权限的 GitHub 账号。
 
 以后在本地仓库内先检查是否还有未保存的修改，再拉取更新。
 
@@ -18,7 +18,7 @@ git pull --ff-only
 ## 离开这台电脑前
 
 1. 请陪学助手更新 [PROGRESS.md](PROGRESS.md)，或手动改页首链接、进度表和最后一条记录。若在网页版 GitHub 编辑并提交，直接在另一台电脑拉取即可。
-2. 本地编辑后，在仓库目录运行以下命令。提交前看一遍差异，只同步愿意放到私有 GitHub 的内容。
+2. 本地编辑后，在仓库目录运行以下命令。提交前看一遍差异，进度页和提交历史均可公开查看，请只同步课程摘要和教学案例。
 
 ```bash
 git diff -- PROGRESS.md
